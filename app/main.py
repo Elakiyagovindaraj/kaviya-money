@@ -5,7 +5,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import notifier, repository
@@ -33,6 +34,11 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Kaviya's Money Tracker", version="2.0.0", lifespan=lifespan)
+
+
+@app.exception_handler(RuntimeError)
+def runtime_error_handler(_: Request, exc: RuntimeError):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
 
 
 @app.get("/api/health")
