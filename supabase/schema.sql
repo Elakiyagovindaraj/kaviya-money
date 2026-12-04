@@ -95,10 +95,15 @@ on conflict (key) do nothing;
 -- Keep the app URL and key private. For real privacy, add Supabase Auth and
 -- change "using (true)" to "using (auth.uid() = owner_id)" with an owner_id column.
 -- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 do $$
 declare t text;
 begin
   foreach t in array array['expenses','settlements','categories','settings','income','savings','alert_log'] loop
+    execute format('grant select, insert, update, delete on table public.%I to anon, authenticated', t);
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "app_full_access" on public.%I', t);
     execute format('create policy "app_full_access" on public.%I for all to anon, authenticated using (true) with check (true)', t);
