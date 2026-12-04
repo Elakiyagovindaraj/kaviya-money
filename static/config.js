@@ -6,6 +6,6 @@
 //   SUPABASE_URL  → "Project URL"
 //   SUPABASE_KEY  → the "publishable" / anon public key (never the service_role key)
 window.APP_CONFIG = {
-  SUPABASE_URL: "",
+  SUPABASE_URL: "https://hrsmzlwejmfaqjzqdztu.supabase.co",
   SUPABASE_KEY: "",
 };
